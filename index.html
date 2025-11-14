@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TheGhost - Programmer · Code Web Writer</title>
+
+<style>
+:root {
+--primary: #00fff0;
+--secondary: #ff00ff;
+--bg-dark: #03030a;
+--text: #fff;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{
+font-family:"Poppins",sans-serif;
+background:var(--bg-dark);
+color:var(--text);
+overflow-x:hidden;
+position:relative;
+}
+
+/* --- BACKGROUND --- */
+#tech-bg{
+position:fixed;
+top:0;left:0;width:100%;height:100%;
+background:radial-gradient(circle at center,#02101f 0%,#010409 100%);
+z-index:-2;
+}
+#tech-bg canvas{position:absolute;width:100%;height:100%;}
+
+/* --- CON TRỎ CHUỘT NEON --- */
+.cursor-dot,.cursor-outline{
+position:fixed;top:0;left:0;
+pointer-events:none;
+transform:translate(-50%,-50%);
+border-radius:50%;
+mix-blend-mode:difference;
+z-index:9999;
+}
+.cursor-dot{
+width:8px;height:8px;
+background:var(--primary);
+box-shadow:0 0 10px var(--primary),0 0 20px var(--secondary);
+}
+.cursor-outline{
+width:40px;height:40px;
+border:2px solid var(--secondary);
+opacity:0.6;
+transition:transform .1s ease-out;
+}
+
+/* --- ÁNH SÁNG QUÉT NEON --- */
+.neon-scan {
+position:absolute;
+top:0;left:-150%;
+width:150%;
+height:100%;
+background:linear-gradient(120deg,transparent 0%,rgba(0,255,255,0.3) 50%,transparent 100%);
+animation:scanmove 6s linear infinite;
+pointer-events:none;
+}
+@keyframes scanmove{
+0%{left:-150%;}
+100%{left:150%;}
+}
+
+/* --- HEADER --- */
+header{
+background:rgba(0,0,0,0.7);
+backdrop-filter:blur(10px);
+position:sticky;top:0;z-index:100;
+box-shadow:0 2px 10px rgba(0,255,150,0.2);
+overflow:hidden;
+}
+header .container{
+max-width:1200px;margin:auto;
+display:flex;align-items:center;justify-content:space-between;
+padding:15px 20px;
+position:relative;
+}
+header .neon-scan{animation-duration:10s;}
+.logo{
+font-size:1.5rem;font-weight:700;
+background:linear-gradient(90deg,var(--primary),var(--secondary));
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+position:relative;
+overflow:hidden;
+}
+.logo::after{
+content:"";
+position:absolute;
+top:0;left:-100%;
+width:100%;height:100%;
+background:linear-gradient(120deg,transparent 0%,rgba(255,255,255,.4) 50%,transparent 100%);
+animation:logoScan 4s linear infinite;
+}
+@keyframes logoScan{
+0%{left:-100%;}
+100%{left:100%;}
+}
+nav ul{list-style:none;display:flex;gap:25px;}
+nav a{color:#ccc;text-decoration:none;transition:.3s;}
+nav a:hover{color:var(--primary);}
+#menu-toggle{display:none;background:none;border:none;color:#fff;font-size:1.8rem;cursor:pointer;}
+
+/* --- HERO + SÓNG ÁNH SÁNG --- */
+.hero{
+text-align:center;
+padding:120px 20px 160px;
+position:relative;
+overflow:hidden;
+}
+.hero h1{
+font-size:3rem;
+background:linear-gradient(90deg,var(--primary),var(--secondary),#00ccff);
+background-size:300%;
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+animation:neonflow 4s linear infinite;
+}
+.hero p{margin-top:15px;font-size:1.3rem;color:#ccc;}
+@keyframes neonflow{0%{background-position:0%}100%{background-position:300%}}
+
+/* --- NỀN SÓNG --- */
+#neon-wave{
+position:absolute;
+bottom:0;left:0;width:100%;height:120px;
+overflow:hidden;
+}
+.wave{
+position:absolute;width:200%;height:100%;left:-50%;
+background:linear-gradient(90deg,rgba(0,255,255,.2),rgba(255,0,255,.3),rgba(0,255,255,.2));
+opacity:.8;filter:blur(25px);
+animation:waveMove 6s linear infinite;
+}
+.wave:nth-child(2){animation-delay:-3s;opacity:.5;}
+@keyframes waveMove{
+from{transform:translateX(0);}
+to{transform:translateX(50%);}
+}
+
+/* --- BUTTON/LINK CHUYỂN HƯỚNG --- */
+.cta-button{
+margin-top:25px;padding:12px 25px;
+border-radius:30px;border:none;
+background:linear-gradient(90deg,var(--primary),var(--secondary));
+color:#000;font-weight:bold;cursor:pointer;
+transition:transform .3s,filter .3s;
+position:relative;overflow:hidden;
+/* Thêm CSS cho liên kết để trông giống nút */
+text-decoration: none;
+display: inline-block; /* Quan trọng để áp dụng padding và width/height */
+}
+.cta-button::before{
+content:"";position:absolute;
+top:0;left:-100%;width:100%;height:100%;
+background:linear-gradient(120deg,transparent 0%,rgba(255,255,255,.5) 50%,transparent 100%);
+transition:all .5s;
+}
+.cta-button:hover::before{left:100%;}
+.cta-button:hover{transform:scale(1.05);filter:brightness(1.3);}
+
+/* --- PRODUCTS --- */
+section{position:relative;z-index:2;}
+.product-section{padding:80px 20px;}
+.product-section h2{
+text-align:center;font-size:2.5rem;margin-bottom:30px;
+background:linear-gradient(90deg,var(--primary),var(--secondary));
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+.product-grid{
+display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+gap:25px;max-width:1200px;margin:auto;
+}
+.product-card{
+background:rgba(255,255,255,0.05);
+border:1px solid rgba(0,255,204,0.2);
+border-radius:10px;padding:15px;text-align:center;
+box-shadow:0 0 15px rgba(0,255,255,0.1);
+transition:transform .3s,box-shadow .3s;
+position:relative;overflow:hidden;
+}
+.product-card:hover{
+transform:translateY(-6px);
+box-shadow:0 0 25px rgba(0,255,255,0.3);
+}
+.product-card::after{
+content:"";
+position:absolute;top:0;left:-150%;
+width:150%;height:100%;
+background:linear-gradient(120deg,transparent,rgba(255,255,255,.2),transparent);
+animation:cardScan 8s linear infinite;
+}
+@keyframes cardScan{
+0%{left:-150%;}
+100%{left:150%;}
+}
+.product-card img{width:100%;height:200px;object-fit:cover;border-radius:8px;}
+.price{color:var(--primary);font-weight:bold; margin-bottom: 25px;} /* Thêm margin để tách giá khỏi nút */
+
+/* --- FOOTER --- */
+footer{
+text-align:center;padding:30px 20px;color:#999;
+background:rgba(0,0,0,0.5);margin-top:40px;
+border-top:1px solid rgba(0,255,255,0.2);
+position:relative;overflow:hidden;
+}
+footer .neon-scan{animation-duration:12s;}
+
+/* --- RESPONSIVE --- */
+@media(max-width:768px){
+#menu-toggle{display:block;}
+nav ul{display:none;flex-direction:column;background:#000;position:absolute;top:100%;left:0;width:100%;padding:20px;}
+nav ul.active{display:flex;}
+.hero h1{font-size:2.2rem;}
+}
+
+/* Kiểu dáng cho nút điều khiển nhạc */
+#music-control {
+position: fixed;
+bottom: 20px;
+right: 20px;
+background: rgba(0,0,0,0.6);
+backdrop-filter: blur(5px);
+border-radius: 30px;
+padding: 10px 15px;
+display: flex;
+align-items: center;
+gap: 10px;
+z-index: 9999;
+box-shadow: 0 0 15px rgba(0,255,255,0.3);
+}
+#music-control button {
+background: linear-gradient(90deg, var(--primary), var(--secondary));
+border: none;
+border-radius: 50%;
+width: 35px;
+height: 35px;
+cursor: pointer;
+font-size: 18px;
+color: #000;
+font-weight: bold;
+transition: transform .3s, filter .3s;
+}
+#music-control button:hover{
+transform: scale(1.1);
+filter: brightness(1.3);
+}
+#music-control input[type="range"]{
+width: 100px;
+}
+</style>
+</head>
+
+<body>
+
+<div id="tech-bg"><canvas id="particle-canvas"></canvas></div>
+
+<div class="cursor-dot"></div>
+<div class="cursor-outline"></div>
+
+<header>
+<div class="container">
+ <div class="logo">The<span style="color:var(--secondary)">Ghost</span></div>
+ <nav>
+ <button id="menu-toggle" aria-label="Toggle menu">&#9776;</button>
+ <ul id="nav-menu">
+  <li><a href="/index.html">Trang chủ</a></li> 
+  <li><a href="/sanpham.html">Sản phẩm</a></li>
+  <li><a href="/lienhe.html">Liên hệ</a></li> 
+ </ul>
+ </nav>
+ <div class="neon-scan"></div>
+</div>
+</header>
+
+<main>
+<section id="trangchu" class="hero">
+<h1><b><ins>TheGhost · Nguyễn Quốc Duy</ins></b></h1>
+<h1><b><ins>Programmer · Code Web Writer</ins></b></h1>
+ <h1><b><ins>Thiết kế & phát triển web hiện đại — nhanh, đẹp, tối ưu</ins></b></h1>
+<p><b><ins>TheGhost chân thành cảm ơn sự tin tưởng & đồng hành của mọi người</ins></b></p>
+<a href="#sanpham" class="cta-button"><b>Khám phá ngay</b></a> 
+<div id="neon-wave">
+ <div class="wave"></div>
+ <div class="wave"></div>
+</div>
+</section>
+
+<section id="sanpham" class="product-section">
+<h2><b>Sản Phẩm Nổi Bật</b></h2>
+<div class="product-grid">
+ <div class="product-card">
+ <img src="/webgame.jpg" alt="Web Game"> 
+ <h3>Web Game</h3>
+ <p class="price">Mẫu Web</p>
+ <a href="/web.html" class="cta-button">Chi tiết sản phẩm</a> 
+ </div>
+ <div class="product-card">
+ <img src="/Src.jpg" alt="Web Kinh"> 
+ <h3>SRC Game</h3>
+ <p class="price">Mẫu SRC</p>
+ <a href="/srcgame.html" class="cta-button">Chi tiết sản phẩm</a> 
+ </div>
+ <div class="product-card">
+ <img src="/proxy.jpg" alt="Web Kinh"> 
+ <h3> All Công Cụ PRO</h3>
+ <p class="price">AI PRO</p>
+ <a href="/sanpham.html" class="cta-button">Chi tiết sản phẩm</a> 
+ </div>
+ <div class="product-card">
+ <img src="/webkd.jpg" alt="Web KD"> 
+ <h3> Web Kinh Doanh</h3>
+ <p class="price">Mẫu Web</p>
+ <a href="/webkd.html" class="cta-button">Chi tiết sản phẩm</a> 
+ </div>
+</div>
+</section>
+</main>
+
+<section id="lienhe" style="height: 50px; padding: 20px; text-align: center; color: #fff;">
+</section>
+
+<footer>
+<p>&copy; 2025 TheGhost | Designed by Nguyễn Quốc Duy</p>
+<div class="neon-scan"></div>
+</footer>
+
+<div id="music-control">
+<button id="toggle-music">▶️</button> 
+<input type="range" id="music-slider" min="0" max="100" value="10">
+</div>
+
+<audio id="bg-music" loop  autoplay>
+<source src="/Maroon 5 - Animals (Lyrics).mp3" type="audio/mpeg"> 
+</audio>
+
+<script>
+// Menu
+document.getElementById("menu-toggle").onclick=()=>{
+document.getElementById("nav-menu").classList.toggle("active");
+};
+
+// Chuột neon
+const dot=document.querySelector(".cursor-dot");
+const outline=document.querySelector(".cursor-outline");
+document.addEventListener("mousemove",e=>{
+dot.style.top=e.clientY+"px";
+dot.style.left=e.clientX+"px";
+outline.style.top=e.clientY+"px";
+outline.style.left=e.clientX+"px";
+});
+
+// Particle nền
+const canvas=document.getElementById("particle-canvas");
+const ctx=canvas.getContext("2d");
+let particles=[];
+function resize(){canvas.width=window.innerWidth;canvas.height=window.innerHeight;}
+window.addEventListener("resize",resize);
+resize();
+for(let i=0;i<100;i++){
+particles.push({
+ x:Math.random()*canvas.width,
+ y:Math.random()*canvas.height,
+ r:Math.random()*2,
+ dx:(Math.random()-0.5)*0.5,
+ dy:(Math.random()-0.5)*0.5
+});
+}
+function draw(){
+ctx.clearRect(0,0,canvas.width,canvas.height);
+ctx.fillStyle="rgba(0,255,255,0.8)";
+for(let p of particles){
+ ctx.beginPath();
+ ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+ ctx.fill();
+ p.x+=p.dx;p.y+=p.dy;
+ if(p.x<0||p.x>canvas.width)p.dx*=-1;
+ if(p.y<0||p.y>canvas.height)p.dy*=-1;
+}
+for(let i=0;i<particles.length;i++){
+ for(let j=i+1;j<particles.length;j++){
+ let a=particles[i],b=particles[j];
+ let dist=Math.hypot(a.x-b.x,a.y-b.y);
+ if(dist<100){
+  ctx.strokeStyle="rgba(0,255,255,"+(1-dist/100)+")";
+  ctx.lineWidth=0.3;
+  ctx.beginPath();
+  ctx.moveTo(a.x,a.y);
+  ctx.lineTo(b.x,b.y);
+  ctx.stroke();
+ }
+ }
+}
+requestAnimationFrame(draw);
+}
+draw();
+
+// Music control
+const music=document.getElementById("bg-music");
+const toggleBtn=document.getElementById("toggle-music");
+const slider=document.getElementById("music-slider");
+
+// Khởi tạo trạng thái âm lượng và nút
+music.volume = slider.value / 100;
+// Ban đầu nhạc *phải* ở trạng thái Muted và Paused để chạy được autoplay trên mọi trình duyệt
+// Vì nó có attribute `autoplay muted` nên ta sẽ cho nút là ▶️ (Play)
+// Và khi click lần đầu, ta sẽ gọi play() và bỏ muted.
+
+toggleBtn.onclick=()=>{
+if(music.paused){
+ // Nếu đang tạm dừng, phát nhạc và bỏ muted
+ music.muted = false; 
+ music.play();
+ toggleBtn.textContent="⏸️";
+} else if (music.muted) {
+ // Nếu đang muted (tức là sau khi tải trang và click lần đầu)
+ music.muted = false;
+ music.play();
+ toggleBtn.textContent="⏸️";
+} 
+else{
+ // Nếu đang phát, tạm dừng
+ music.pause();
+ toggleBtn.textContent="▶️";
+}
+};
+
+// Volume control
+slider.addEventListener("input",()=>{
+music.volume=slider.value/100;
+// Nếu chỉnh âm lượng lớn hơn 0, ta có thể bỏ muted (chỉ đề phòng)
+if(music.volume > 0) {
+ music.muted = false;
+ // Đảm bảo nhạc bắt đầu play nếu nó đang ở trạng thái paused (do autoplay muted)
+ if(music.paused) {
+  music.play();
+  toggleBtn.textContent="⏸️";
+ }
+}
+});
+
+// Điều chỉnh thêm: Nếu người dùng click vào nút menu trên mobile, đóng menu khi click vào liên kết
+document.querySelectorAll('#nav-menu a').forEach(item => {
+  item.addEventListener('click', () => {
+    const navMenu = document.getElementById("nav-menu");
+    if (navMenu.classList.contains('active')) {
+      navMenu.classList.remove('active');
+    }
+  });
+});
+</script>
+
+</body>
+</html>

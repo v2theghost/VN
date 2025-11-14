@@ -1,0 +1,446 @@
+<!doctype html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ChatGPT Pro - TheGhost</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        /* --- BIẾN NEON/TECH (ĐÃ ĐỔI SANG TÔNG XANH LÁ GPT) --- */
+        :root{
+            --bg-dark: #070a1a;  
+            --primary: #00ff66; /* Xanh lá Neon (ChatGPT) */ 
+            --secondary: #33ccff; /* Xanh dương phụ (Holographic) */ 
+            --accent3: #ffe56b;  
+            --muted: #9aa4b2;
+            --card-bg: #111a2c; 
+            --radius: 14px;
+            --font: "Inter", system-ui;
+            --glow-primary: 0 0 5px rgba(0, 255, 102, 0.7); 
+            --glow-secondary: 0 0 8px rgba(51, 204, 255, 0.6);
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: var(--font);
+            background-color: var(--bg-dark);
+            color: #e6eef6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 40px 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* --- HIỆU ỨNG NỀN LƯỚI SAO (STARFIELD/GRID) --- */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            /* Tạo hiệu ứng chấm nhỏ (dots) */
+            background-image: radial-gradient(circle at 1px 1px, rgba(140, 153, 172, 0.1) 1px, transparent 0);
+            background-size: 20px 20px;
+            animation: background-move 120s linear infinite;
+            opacity: 0.15;
+            pointer-events: none;
+        }
+        @keyframes background-move {
+            from { background-position: 0 0; }
+            to { background-position: 1000px 1000px; }
+        }
+
+        /* --- KEYFRAMES CHUNG --- */
+        @keyframes gradientText {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        /* Đã đổi màu pulse sang secondary mới (xanh dương) */
+        @keyframes pulse-neon {
+            0% { opacity: 0.8; }
+            50% { opacity: 1; text-shadow: 0 0 15px var(--secondary); }
+            100% { opacity: 0.8; }
+        }
+        @keyframes fadeInSlide {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* Hiệu ứng nhấp nháy viền nhẹ (Primary color mới) */
+        @keyframes border-flicker {
+            0%, 100% { border-color: rgba(0, 255, 102, 0.2); } 
+            50% { border-color: rgba(0, 255, 102, 0.4); } 
+        }
+        @keyframes scroll {
+            from { transform: translateX(100%); }
+            to { transform: translateX(-200%); }
+        }
+        /* Giữ nguyên hiệu ứng quét */
+        @keyframes scan {
+            0% {left:-150%;}
+            100% {left:150%;}
+        }
+
+        /* --- TIÊU ĐỀ H1 --- */
+        h1 {
+            font-size: 38px;
+            font-weight: 900;
+            text-align: center;
+            /* Gradient Xanh Lá -> Xanh Dương -> Vàng */
+            background: linear-gradient(90deg, var(--primary), var(--secondary), var(--accent3));
+            background-size: 300% 100%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: gradientText 6s ease infinite;
+            margin-bottom: 20px;
+            position: relative;
+            overflow: hidden;
+            padding: 5px 10px;
+            cursor: default;
+        }
+        @media (min-width: 768px) {
+            h1 { font-size: 56px; }
+        }
+        h1:hover::after {
+            opacity: 1;
+            transform: skewX(-20deg) translateX(100%);
+        }
+        h1::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100px;
+            width: 50px;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.3);
+            opacity: 0;
+            transform: skewX(-20deg) translateX(0);
+            transition: all 0.7s ease-in-out;
+            pointer-events: none;
+        }
+
+        h2 {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary);
+            text-shadow: var(--glow-primary);
+        }
+
+        /* --- HIỆU ỨNG CHẠY NGANG (MARQUEE) --- */
+        .running-text-container {
+            width: 100%;
+            max-width: 1000px;
+            overflow: hidden;
+            margin-bottom: 40px;
+            animation: fadeInSlide 0.6s ease-out forwards;
+            animation-delay: 0.3s;
+            opacity: 0;
+        }
+        .running-text {
+            white-space: nowrap;
+            display: inline-block;
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--accent3);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            padding-right: 50%;
+            text-shadow: 0 0 5px rgba(255, 229, 107, 0.5);
+            animation: scroll 20s linear infinite;
+        }
+        .running-text:hover {
+            animation-play-state: paused;
+        }
+        @media (min-width: 768px) {
+            .running-text { font-size: 20px; }
+        }
+
+        /* --- CÁC THẺ (CARD) - ĐÃ ĐỔI MÀU HIỆU ỨNG SCAN --- */
+        .container {
+            max-width: 1000px;
+            width: 100%;
+            display: grid;
+            gap: 30px;
+        }
+        .card {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            /* Viền primary mới */
+            border: 1px solid rgba(0, 255, 102, 0.1); 
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+            padding: 30px;
+            transition: all 0.3s ease;
+            animation: fadeInSlide 0.6s ease-out forwards;
+            position: relative;
+            overflow: hidden;
+        }
+        .card:nth-child(1) { animation-delay: 0.6s; opacity: 0; }
+        .card:nth-child(2) { animation-delay: 0.8s; opacity: 0; }
+
+        /* HIỆU ỨNG QUÉT CHO CARD (MÀU HƠI HƯỚNG PRIMARY MỚI) */
+        .card::after {
+            content:"";
+            position:absolute;
+            top:0; left:-150%;
+            width:150%; height:100%;
+            /* Gradient quét primary mới */
+            background: linear-gradient(120deg, transparent, rgba(0, 255, 102, .15), transparent); 
+            animation: scan 8s linear infinite;
+            pointer-events:none;
+        }
+
+        .card:hover {
+            transform: translateY(-2px);
+            /* Bóng primary mới */
+            box-shadow: 0 0 15px rgba(0, 255, 102, 0.3); 
+        }
+        .card:hover::after {
+            /* Tắt quét khi hover */
+            animation-play-state: paused; 
+            opacity: 0;
+        }
+
+        /* BẢNG TÍNH NĂNG */
+        .features-list {
+            list-style: none;
+            display: grid;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        .features-list li {
+            background: rgba(255, 255, 255, 0.03);
+            padding: 10px 14px;
+            border-radius: 8px;
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            font-weight: 500;
+            font-size: 15px;
+        }
+        .features-list li::before {
+            content: "✓";
+            font-size: 16px;
+            color: var(--primary); /* Checkmark Primary mới */
+            text-shadow: 0 0 4px var(--primary);
+            margin-top: -2px;
+            flex-shrink: 0;
+        }
+
+        /* --- BẢNG GIÁ --- */
+        #pricing-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        #pricing-container a {
+            animation: fadeInSlide 0.5s ease-out forwards;
+            opacity: 0;
+        }
+        #pricing-container a:nth-child(1) { animation-delay: 1.0s; }
+        #pricing-container a:nth-child(2) { animation-delay: 1.2s; }
+        #pricing-container a:nth-child(3) { animation-delay: 1.4s; }
+        #pricing-container a:nth-child(4) { animation-delay: 1.6s; }
+
+        .price-card-base {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.05);
+            /* Viền flicker primary mới */
+            border: 1px solid rgba(0, 255, 102, 0.2);
+            animation-name: fadeInSlide, border-flicker;
+            animation-duration: 0.5s, 4s;
+            animation-timing-function: ease-out, linear;
+            animation-iteration-count: forwards, infinite;
+            border-radius: var(--radius);
+            padding: 24px;
+            text-align: center;
+            font-weight: 600;
+            transition: all .3s ease;
+            text-decoration: none;
+            color: inherit;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* HIỆU ỨNG QUÉT CHO PRICE CARD (MÀU HƠI HƯỚNG PRIMARY MỚI) */
+        .price-card-base::after {
+            content:"";
+            position:absolute;
+            top:0; left:-150%;
+            width:150%; height:100%;
+            /* Gradient quét primary mới */
+            background: linear-gradient(120deg, transparent, rgba(0, 255, 102, .1), transparent); 
+            animation: scan 6s linear infinite;
+            pointer-events:none;
+        }
+
+        .price-card-base:hover {
+            transform: translateY(-5px) scale(1.02);
+            /* Bóng primary mới + secondary mới */
+            box-shadow: 0 0 20px rgba(0, 255, 102, 0.6), 0 0 5px rgba(51, 204, 255, 0.3);
+        }
+        .price-card-base:hover::after {
+            /* Tắt quét khi hover */
+            animation-play-state: paused;
+            opacity: 0;
+        }
+
+        .price-card-base h3 {
+            font-size: 22px;
+            font-weight: 800;
+            color: var(--primary); /* Primary mới */
+        }
+        .price-card-base .price {
+            font-size: 28px;
+            font-weight: 900;
+            margin: 8px 0 4px;
+            color: #fff;
+            text-shadow: var(--glow-primary); /* Glow primary mới */
+        }
+        .price-card-base .monthly-rate {
+            font-size: 14px;
+            color: var(--muted);
+            margin-bottom: 15px;
+        }
+        .price-card-base .discount {
+            font-size: 13px;
+            font-weight: 700;
+            color: #f7a6a6;
+            margin-top: -8px;
+            margin-bottom: 15px;
+        }
+        .price-card-base .hidden-discount {
+            visibility: hidden;
+            height: 16px;
+            margin-bottom: 15px;
+        }
+
+        /* THẺ NỔI BẬT */
+        .featured-card {
+            /* Gradient Secondary mới */
+            background: linear-gradient(145deg, rgba(51, 204, 255, 0.1), rgba(0, 255, 102, 0.1)); 
+            border: 2px solid var(--secondary);
+            box-shadow: var(--glow-secondary);
+            animation-name: fadeInSlide;
+        }
+        .featured-card h3 {
+            color: var(--secondary); /* Tiêu đề thẻ nổi bật dùng secondary mới */
+            text-shadow: var(--glow-secondary);
+        }
+        .featured-card .price {
+            color: var(--secondary); /* Giá thẻ nổi bật dùng secondary mới */
+            animation: pulse-neon 2s ease-in-out infinite;
+            text-shadow: var(--glow-secondary);
+        }
+        .featured-card:hover {
+            transform: scale(1.05) translateY(-5px);
+            /* Bóng secondary mạnh hơn */
+            box-shadow: 0 0 25px rgba(51, 204, 255, 0.8);
+        }
+        /* HIỆU ỨNG QUÉT NỔI BẬT CHO THẺ NỔI BẬT (MÀU SECONDARY MỚI) */
+        .featured-card::after {
+             /* Gradient quét secondary mới */
+            background: linear-gradient(120deg, transparent, rgba(51, 204, 255, .2), transparent);
+            animation: scan 4s linear infinite;
+        }
+        
+        /* NHÃN TỐT NHẤT */
+        .best-value-tag {
+            position: absolute;
+            top: 0;
+            right: 0;
+            background: var(--secondary); /* Nhãn dùng secondary mới */
+            color: #fff;
+            padding: 4px 10px;
+            border-radius: 0 var(--radius) 0 var(--radius);
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+            box-shadow: 0 0 8px rgba(51, 204, 255, 0.5);
+        }
+
+        footer {
+            margin-top: 40px;
+            font-size: 14px;
+            color: var(--muted);
+            text-align: center;
+            animation: fadeInSlide 0.6s ease-out forwards;
+            animation-delay: 1.8s;
+            opacity: 0;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>🌟 ChatGPT Pro (Phiên bản 4.0) - Cấu Hình Neon</h1>
+
+    <div class="running-text-container">
+        <p class="running-text">
+             * 🧠 Model GPT-4 Turbo * Tích Hợp DALL-E * Coding Siêu Tốc * Phân Tích Dữ Liệu Chuyên Sâu * 🌟 
+            * 🧠 Model GPT-4 Turbo * Tích Hợp DALL-E * Coding Siêu Tốc * Phân Tích Dữ Liệu Chuyên Sâu * 🌟
+        </p>
+    </div>
+    <div class="container">
+
+        <div class="card">
+            <h2>🧠 Giới thiệu chức năng ChatGPT Pro</h2>
+            <ul class="features-list">
+                <li>Phân tích & tạo nội dung thông minh bằng AI thế hệ mới (GPT-4).</li>
+                <li>Hỗ trợ Plugins/Web Browsing — trả lời siêu tốc và chính xác.</li>
+                <li>Tích hợp API mạnh mẽ, dễ dàng kết nối website & app.</li>
+                <li>Tạo hình ảnh (DALL-E), bài viết, ý tưởng code hoặc marketing chỉ trong vài giây.</li>
+                <li>Đảm bảo bảo mật thông tin và tốc độ xử lý ổn định 24/7.</li>
+            </ul>
+        </div>
+
+        <div class="card">
+            <h2>💰 Bảng giá dịch vụ ChatGPT Pro</h2>
+            <div id="pricing-container">
+
+                <a href="/qr.html" class="price-card-base" aria-label="Đăng ký gói 1 Tháng">
+                    <h3>1 Tháng</h3>
+                    <p class="price">145.000 VNĐ</p>
+                    <p class="monthly-rate">(145.000₫/tháng)</p>
+                    <p class="hidden-discount">.</p>
+                </a>
+
+                <a href="/qr.html" class="price-card-base" aria-label="Đăng ký gói 3 Tháng">
+                    <h3>3 Tháng</h3>
+                    <p class="price">350.000 VNĐ</p>
+                    <p class="monthly-rate">(350.000₫/tháng)</p>
+                    <p class="discount">Tiết kiệm 19,5%</p>
+                </a>
+
+                <a href="/qr.html" class="price-card-base" aria-label="Đăng ký gói 6 Tháng">
+                    <h3>6 Tháng</h3>
+                    <p class="price">560.000 VNĐ</p>
+                    <p class="monthly-rate">560.000₫/tháng)</p>
+                    <p class="discount">Tiết kiệm 35,6%</p>
+                </a>
+
+                <a href="/qr.html" class="featured-card price-card-base" aria-label="Đăng ký gói 12 Tháng - Tốt nhất">
+                    <div class="best-value-tag">GIÁ TRỊ TỐT NHẤT</div>
+                    <h3>12 Tháng</h3>
+                    <p class="price">950.000 VNĐ</p>
+                    <p class="monthly-rate">(950.000₫/tháng)</p>
+                    <p class="discount">Tiết kiệm 45,4%</p>
+                </a>
+
+            </div>
+        </div>
+
+    </div>
+
+    <footer>© 2025 OpenAI | Designed by TheGhost</footer>
+
+</body>
+</html>

@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Danh mục sản phẩm - TheGhost</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+:root {
+--primary: #00fff0;
+--secondary: #ff00ff;
+--bg-dark: #03030a;
+--text: #fff;
+}
+
+body {
+font-family: "Poppins", sans-serif;
+background: var(--bg-dark);
+color: var(--text);
+margin: 0;
+padding: 20px;
+}
+
+/* --- Tiêu đề H1 (Gradient & Shine Effect) --- */
+h1 {
+text-align: center;
+margin-bottom: 40px;
+font-size: 2.5rem;
+background: linear-gradient(90deg,var(--primary),var(--secondary));
+-webkit-background-clip: text;
+-webkit-text-fill-color: transparent;
+position: relative;
+overflow: hidden;
+}
+
+h1::after {
+content:"";
+position:absolute;
+top:0; left:-100%;
+width:100%; height:100%;
+background: linear-gradient(120deg,transparent,rgba(255,255,255,0.4),transparent);
+animation:shine 3s linear infinite;
+}
+@keyframes shine {
+0% {left:-100%;}
+100% {left:100%;}
+}
+
+/* ------------------------------------------- */
+/* --- CSS CHO NAVIGATION BAR (MỚI) --- */
+/* ------------------------------------------- */
+.navbar {
+display: flex;
+justify-content: center;
+margin-bottom: 50px;
+background: rgba(0, 0, 0, 0.4);
+padding: 10px 0;
+border-radius: 10px;
+border: 1px solid rgba(0,255,255,0.1);
+max-width: 1200px;
+margin: 20px auto 50px auto;
+}
+
+.navbar a {
+color: var(--text);
+padding: 10px 20px;
+margin: 0 10px;
+font-weight: 600;
+transition: all 0.3s ease;
+position: relative;
+overflow: hidden;
+border-radius: 5px;
+text-decoration: none;
+display: flex;
+align-items: center;
+}
+
+.navbar a i {
+margin-right: 8px;
+}
+
+/* Hiệu ứng HOVER Background (Gradient & Box Shadow) */
+.navbar a:hover {
+color: #000;
+background: linear-gradient(90deg, var(--primary), var(--secondary));
+box-shadow: 0 0 15px rgba(0, 255, 255, 0.5);
+}
+
+/* HIỆU ỨNG GẠCH DƯỚI TRƯỢT */
+.navbar a::after {
+content: '';
+position: absolute;
+bottom: 0;
+left: 50%; /* Bắt đầu từ giữa */
+width: 0;
+height: 3px;
+background: var(--primary); /* Màu Cyan */
+transition: width 0.3s ease-out, left 0.3s ease-out;
+}
+
+/* Khi hover: gạch dưới trượt ra (bị ẩn bởi background gradient) */
+.navbar a:hover::after {
+width: 100%;
+left: 0;
+background: transparent;
+}
+
+/* CLASS ACTIVE (Dùng để đánh dấu trang hiện tại, ví dụ: Sản phẩm) */
+.navbar a.active {
+color: #000;
+background: linear-gradient(90deg, var(--primary), var(--secondary));
+box-shadow: 0 0 15px rgba(0, 255, 255, 0.5);
+transform: translateY(-2px); /* Hiệu ứng nhấc nhẹ */
+}
+.navbar a.active::after {
+background: transparent;
+}
+
+/* ------------------------------------------- */
+/* --- CSS GỐC CHO SẢN PHẨM --- */
+/* ------------------------------------------- */
+
+/* GRID SẢN PHẨM */
+.product-grid {
+display: grid;
+grid-template-columns: repeat(auto-fit,minmax(250px,1fr));
+gap: 25px;
+max-width: 1200px;
+margin: auto;
+}
+
+.product-card {
+display: flex;
+flex-direction: column;
+background: rgba(0,0,0,0.5);
+border: 1px solid rgba(0,255,255,0.2);
+border-radius: 15px;
+overflow: hidden;
+text-align: center;
+padding: 15px;
+box-shadow: 0 0 10px rgba(0,255,255,0.2);
+transition: transform .4s, box-shadow .4s;
+position: relative;
+animation:fadeIn 1s ease forwards;
+opacity:0;
+}
+
+@keyframes fadeIn {
+0% {opacity:0; transform: translateY(20px);}
+100% {opacity:1; transform: translateY(0);}
+}
+
+.product-card:hover {
+transform: translateY(-8px);
+box-shadow: 0 0 30px rgba(0,255,255,0.6);
+}
+
+.product-card::after {
+content:"";
+position:absolute;
+top:0; left:-150%;
+width:150%; height:100%;
+background: linear-gradient(120deg,transparent,rgba(255,255,255,0.2),transparent);
+animation:scan 6s linear infinite;
+pointer-events:none;
+}
+@keyframes scan {
+0% {left:-150%;}
+100% {left:150%;}
+}
+
+.product-card img {
+width: 100%;
+height: 200px;
+object-fit: cover;
+border-radius: 10px;
+transition: transform .3s, box-shadow .3s;
+}
+
+.product-card img:hover {
+transform: scale(1.05);
+box-shadow: 0 0 25px rgba(0,255,255,0.7);
+}
+
+.product-card h3 {
+margin: 15px 0 10px;
+font-size: 1.2rem;
+}
+
+.product-card p.price {
+color: var(--primary);
+font-weight: bold;
+margin-bottom: 15px;
+}
+
+/* Nút Chi tiết (dùng cho thẻ <a>) */
+.detail-button {
+position: relative;
+display: inline-flex;
+align-items: center;
+justify-content: center;
+padding: 12px 25px;
+font-size: 1rem;
+font-weight: 600;
+color: #000;
+background: linear-gradient(90deg, var(--primary), var(--secondary));
+border: none;
+border-radius: 50px;
+cursor: pointer;
+overflow: hidden;
+transition: all 0.4s ease;
+box-shadow: 0 0 10px rgba(0, 255, 255, 0.3);
+margin-top: auto;
+
+/* THÊM THUỘC TÍNH CHO THẺ <a> */
+text-decoration: none; /* Loại bỏ gạch chân mặc định của link */
+}
+
+.detail-button::before {
+content: '';
+position: absolute;
+top: -50%;
+left: -50%;
+width: 200%;
+height: 200%;
+background: rgba(255,255,255,0.2);
+transform: rotate(45deg);
+transition: all 0.5s ease;
+}
+
+.detail-button:hover::before {
+top: -30%;
+left: -30%;
+width: 260%;
+height: 260%;
+}
+
+.detail-button:hover {
+transform: scale(1.1);
+box-shadow: 0 0 25px rgba(0,255,255,0.8);
+filter: brightness(1.2);
+}
+
+.detail-button i {
+margin-left: 8px;
+transition: transform 0.3s ease;
+}
+
+.detail-button:hover i {
+transform: translateX(5px);
+}
+
+@media(max-width:768px){
+.product-grid {gap:15px;}
+    /* Responsive cho Navbar */
+    .navbar {
+        flex-direction: column;
+    }
+    .navbar a {
+        margin: 5px 0;
+        text-align: center;
+    }
+}
+</style>
+</head>
+<body>
+
+<h1>Danh mục sản phẩm</h1>
+
+<div class="navbar">
+    <a href="/index.html"><i class="fa-solid fa-house"></i> Trang chủ</a>
+    <a href="#products" class="active"><i class="fa-solid fa-store"></i> Sản phẩm</a>
+    <a href="/lienhe.html"><i class="fa-solid fa-headset"></i> Liên hệ</a>
+</div>
+
+<div class="product-grid" id="productGrid">
+<div class="product-card">
+ <img src="/gemini.webp" alt="Gemnini AI Pro">
+ <h3>Gemnini AI Pro</h3>
+ <p class="price">Khuyến Mãi</p>
+  <a href="/gemini.html" class="detail-button">Chi tiết <i class="fa fa-arrow-right"></i></a>
+</div>
+
+<div class="product-card">
+ <img src="/ChatGpt.webp" alt="Chat GPT PLUS">
+ <h3>Chat GPT PLUS</h3>
+ <p class="price">Khuyến Mãi</p>
+  <a href="/chatgpt.html" class="detail-button">Chi tiết <i class="fa fa-arrow-right"></i></a>
+</div>
+
+<div class="product-card">
+ <img src="/proxy.jpg" alt="Proxy US / VN">
+ <h3>Proxy US / VN</h3>
+ <p class="price">Khuyến Mãi</p>
+  <a href="/proxy.html" class="detail-button">Chi tiết <i class="fa fa-arrow-right"></i></a>
+</div>
+
+<div class="product-card">
+ <img src="/Netflix.jpg" alt="Netflix Pro">
+ <h3>Netflix Pro</h3>
+ <p class="price">Khuyến Mãi</p>
+  <a href="/netflix.html" class="detail-button">Chi tiết <i class="fa fa-arrow-right"></i></a>
+</div>
+
+ <div class="product-card">
+ <img src="/youtube.jpg" alt="Youtube Premium">
+ <h3>Youtube Premium</h3>
+ <p class="price">Khuyến Mãi</p>
+  <a href="/youtube.html" class="detail-button">Chi tiết <i class="fa fa-arrow-right"></i></a>
+</div>
+</div>
+
+</body>
+</html>

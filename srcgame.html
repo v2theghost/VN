@@ -1,0 +1,525 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Source Code Game NRO (Ngọc Rồng Online) - TheGhost</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* --- BIẾN NEON/TECH (ĐÃ ĐỔI SANG TÔNG LỬA/VÀNG NRO) --- */
+    :root{
+      --bg-dark: #070a1a; 
+      --primary: #ff3300; /* Đỏ/Lửa Neon */ 
+      --secondary: #ffcc00; /* Vàng/Rồng Phụ */ 
+      --accent3: #33ccff; 
+      --muted: #9aa4b2;
+      --card-bg: #1a0a07; /* Nền tối hơn, nghiêng về màu đỏ/đen */
+      --radius: 14px;
+      --font: "Inter", system-ui;
+      --glow-primary: 0 0 5px rgba(255, 51, 0, 0.7); 
+      --glow-secondary: 0 0 8px rgba(255, 204, 0, 0.6);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--font);
+      background-color: var(--bg-dark);
+      color: #e6eef6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 40px 20px;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* --- HIỆU ỨNG NỀN LƯỚI SAO (STARFIELD/GRID) --- */
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      /* Tạo hiệu ứng chấm nhỏ (dots) */
+      background-image: radial-gradient(circle at 1px 1px, rgba(140, 153, 172, 0.1) 1px, transparent 0);
+      background-size: 20px 20px;
+      animation: background-move 120s linear infinite;
+      opacity: 0.15;
+      pointer-events: none;
+    }
+    @keyframes background-move {
+      from { background-position: 0 0; }
+      to { background-position: 1000px 1000px; }
+    }
+
+    /* --- KEYFRAMES CHUNG --- */
+    @keyframes gradientText {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    @keyframes pulse-neon {
+      0% { opacity: 0.8; }
+      50% { opacity: 1; text-shadow: 0 0 15px var(--secondary); }
+      100% { opacity: 0.8; }
+    }
+    @keyframes fadeInSlide {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes border-flicker {
+      0%, 100% { border-color: rgba(255, 51, 0, 0.2); } /* Đỏ Neon */
+      50% { border-color: rgba(255, 51, 0, 0.4); } /* Đỏ Neon */
+    }
+    @keyframes scroll {
+      from { transform: translateX(100%); }
+      to { transform: translateX(-200%); }
+    }
+    @keyframes scan {
+      0% {left:-150%;}
+      100% {left:150%;}
+    }
+
+    /* --- TIÊU ĐỀ H1 --- */
+    h1 {
+      font-size: 38px;
+      font-weight: 900;
+      text-align: center;
+      /* Gradient Đỏ -> Vàng -> Xanh */
+      background: linear-gradient(90deg, var(--primary), var(--secondary), var(--accent3));
+      background-size: 300% 100%;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: gradientText 6s ease infinite;
+      margin-bottom: 20px;
+      position: relative;
+      overflow: hidden;
+      padding: 5px 10px;
+      cursor: default;
+    }
+    @media (min-width: 768px) {
+      h1 { font-size: 56px; }
+    }
+    h1:hover::after {
+      opacity: 1;
+      transform: skewX(-20deg) translateX(100%);
+    }
+    h1::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100px;
+      width: 50px;
+      height: 100%;
+      background: rgba(255, 255, 255, 0.3);
+      opacity: 0;
+      transform: skewX(-20deg) translateX(0);
+      transition: all 0.7s ease-in-out;
+      pointer-events: none;
+    }
+
+    h2 {
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--primary);
+      text-shadow: var(--glow-primary);
+    }
+
+    /* ------------------------------------------- */
+    /* --- CSS CHO NAVIGATION BAR (MỚI) --- */
+    /* ------------------------------------------- */
+    .navbar {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 40px;
+      background: rgba(0, 0, 0, 0.4); 
+      padding: 10px 0;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 51, 0, 0.2); /* Border đỏ Neon */
+      max-width: 1000px;
+      width: 100%;
+      animation: fadeInSlide 0.6s ease-out forwards;
+      animation-delay: 0.1s;
+      opacity: 0;
+    }
+
+    .navbar a {
+      color: #e6eef6;
+      padding: 10px 20px;
+      margin: 0 10px;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+      border-radius: 5px;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+    }
+
+    .navbar a i {
+      margin-right: 8px;
+    }
+
+    /* Hiệu ứng HOVER Background (Gradient & Box Shadow) */
+    .navbar a:hover {
+      color: #000;
+      background: linear-gradient(90deg, var(--primary), var(--secondary)); /* Đỏ -> Vàng */
+      box-shadow: 0 0 15px rgba(255, 51, 0, 0.5);
+    }
+
+    /* HIỆU ỨNG GẠCH DƯỚI TRƯỢT */
+    .navbar a::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      width: 0;
+      height: 3px;
+      background: var(--secondary); /* Vàng */
+      transition: width 0.3s ease-out, left 0.3s ease-out;
+    }
+
+    .navbar a:hover::after {
+      width: 100%;
+      left: 0;
+      background: transparent; /* Bị ẩn khi hover do background gradient */
+    }
+
+    /* CLASS ACTIVE */
+    .navbar a.active {
+      color: #000;
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+      box-shadow: 0 0 15px rgba(255, 51, 0, 0.5);
+      transform: translateY(-2px);
+    }
+    .navbar a.active::after {
+      background: transparent;
+    }
+
+        /* Responsive cho Navbar */
+        @media (max-width: 600px) {
+            .navbar {
+                flex-direction: column;
+                margin-bottom: 20px;
+            }
+            .navbar a {
+                margin: 5px 0;
+                justify-content: center;
+            }
+        }
+    
+    /* --- HIỆU ỨNG CHẠY NGANG (MARQUEE) --- */
+    .running-text-container {
+      width: 100%;
+      max-width: 1000px;
+      overflow: hidden;
+      margin-bottom: 40px;
+      animation: fadeInSlide 0.6s ease-out forwards;
+      animation-delay: 0.3s;
+      opacity: 0;
+    }
+    .running-text {
+      white-space: nowrap;
+      display: inline-block;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--secondary); /* Vàng */
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      padding-right: 50%;
+      text-shadow: 0 0 5px rgba(255, 204, 0, 0.5);
+      animation: scroll 20s linear infinite;
+    }
+    .running-text:hover {
+      animation-play-state: paused;
+    }
+    @media (min-width: 768px) {
+      .running-text { font-size: 20px; }
+    }
+
+    /* --- CÁC THẺ (CARD) --- */
+    .container {
+      max-width: 1000px;
+      width: 100%;
+      display: grid;
+      gap: 30px;
+    }
+    .card {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      border: 1px solid rgba(255, 51, 0, 0.1); /* Đỏ Neon */
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+      padding: 30px;
+      transition: all 0.3s ease;
+      animation: fadeInSlide 0.6s ease-out forwards;
+      position: relative;
+      overflow: hidden;
+    }
+    .card:nth-child(1) { animation-delay: 0.6s; opacity: 0; }
+    .card:nth-child(2) { animation-delay: 0.8s; opacity: 0; }
+
+    /* HIỆU ỨNG QUÉT CHO CARD */
+    .card::after {
+      content:"";
+      position:absolute;
+      top:0; left:-150%;
+      width:150%; height:100%;
+      background: linear-gradient(120deg, transparent, rgba(255, 51, 0, .15), transparent); /* Đỏ Neon */
+      animation: scan 8s linear infinite;
+      pointer-events:none;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 15px rgba(255, 51, 0, 0.3); /* Đỏ Neon */
+    }
+    .card:hover::after {
+      animation-play-state: paused; 
+      opacity: 0;
+    }
+
+    /* BẢNG TÍNH NĂNG */
+    .features-list {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+      margin-top: 15px;
+    }
+    .features-list li {
+      background: rgba(255, 255, 255, 0.03);
+      padding: 10px 14px;
+      border-radius: 8px;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-weight: 500;
+      font-size: 15px;
+    }
+    .features-list li::before {
+      content: "✦"; /* Dùng ký tự Rồng/Lửa */
+      font-size: 16px;
+      color: var(--primary); /* Đỏ Neon */
+      text-shadow: 0 0 4px var(--primary);
+      margin-top: -2px;
+      flex-shrink: 0;
+    }
+
+    /* --- BẢNG GIÁ --- */
+    #pricing-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+      margin-top: 20px;
+    }
+
+    #pricing-container a {
+      animation: fadeInSlide 0.5s ease-out forwards;
+      opacity: 0;
+    }
+    #pricing-container a:nth-child(1) { animation-delay: 1.0s; }
+    #pricing-container a:nth-child(2) { animation-delay: 1.2s; }
+    #pricing-container a:nth-child(3) { animation-delay: 1.4s; }
+    #pricing-container a:nth-child(4) { animation-delay: 1.6s; }
+
+    .price-card-base {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 51, 0, 0.2); /* Đỏ Neon */
+      animation-name: fadeInSlide, border-flicker;
+      animation-duration: 0.5s, 4s;
+      animation-timing-function: ease-out, linear;
+      animation-iteration-count: forwards, infinite;
+      border-radius: var(--radius);
+      padding: 24px;
+      text-align: center;
+      font-weight: 600;
+      transition: all .3s ease;
+      text-decoration: none;
+      color: inherit;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* HIỆU ỨNG QUÉT CHO PRICE CARD */
+    .price-card-base::after {
+      content:"";
+      position:absolute;
+      top:0; left:-150%;
+      width:150%; height:100%;
+      background: linear-gradient(120deg, transparent, rgba(255, 51, 0, .1), transparent); /* Đỏ Neon */
+      animation: scan 6s linear infinite;
+      pointer-events:none;
+    }
+
+    .price-card-base:hover {
+      transform: translateY(-5px) scale(1.02);
+      box-shadow: 0 0 20px rgba(255, 51, 0, 0.6), 0 0 5px rgba(255, 204, 0, 0.3); /* Đỏ/Vàng */
+    }
+    .price-card-base:hover::after {
+      animation-play-state: paused;
+      opacity: 0;
+    }
+
+    .price-card-base h3 {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--primary); /* Đỏ Neon */
+    }
+    .price-card-base .price {
+      font-size: 28px;
+      font-weight: 900;
+      margin: 8px 0 4px;
+      color: #fff;
+      text-shadow: var(--glow-primary); 
+    }
+    .price-card-base .monthly-rate {
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 15px;
+    }
+    .price-card-base .discount {
+      font-size: 13px;
+      font-weight: 700;
+      color: #ffaa66; /* Cam */
+      margin-top: -8px;
+      margin-bottom: 15px;
+    }
+    .price-card-base .hidden-discount {
+      visibility: hidden;
+      height: 16px;
+      margin-bottom: 15px;
+    }
+
+    /* THẺ NỔI BẬT */
+    .featured-card {
+      background: linear-gradient(145deg, rgba(255, 204, 0, 0.1), rgba(255, 51, 0, 0.1)); /* Vàng/Đỏ */
+      border: 2px solid var(--secondary); /* Vàng */
+      box-shadow: var(--glow-secondary);
+      animation-name: fadeInSlide;
+    }
+    .featured-card h3 {
+      color: var(--secondary); /* Vàng */
+      text-shadow: var(--glow-secondary);
+    }
+    .featured-card .price {
+      color: var(--secondary); /* Vàng */
+      animation: pulse-neon 2s ease-in-out infinite;
+      text-shadow: var(--glow-secondary);
+    }
+    .featured-card:hover {
+      transform: scale(1.05) translateY(-5px);
+      box-shadow: 0 0 25px rgba(255, 204, 0, 0.8); /* Vàng */
+    }
+    /* HIỆU ỨNG QUÉT NỔI BẬT CHO THẺ NỔI BẬT */
+    .featured-card::after {
+      background: linear-gradient(120deg, transparent, rgba(255, 204, 0, .2), transparent); /* Vàng */
+      animation: scan 4s linear infinite;
+    }
+    
+    /* NHÃN TỐT NHẤT */
+    .best-value-tag {
+      position: absolute;
+      top: 0;
+      right: 0;
+      background: var(--secondary); /* Vàng */
+      color: #000;
+      padding: 4px 10px;
+      border-radius: 0 var(--radius) 0 var(--radius);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      box-shadow: 0 0 8px rgba(255, 204, 0, 0.5); /* Vàng */
+    }
+
+    footer {
+      margin-top: 40px;
+      font-size: 14px;
+      color: var(--muted);
+      text-align: center;
+      animation: fadeInSlide 0.6s ease-out forwards;
+      animation-delay: 1.8s;
+      opacity: 0;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>🐉 Source Code Game Ngọc Rồng Online</h1>
+    
+    <div class="navbar">
+        <a href="/index.html"><i class="fa-solid fa-house"></i> Trang chủ</a>
+        <a href="#products" class="active"><i class="fa-solid fa-code"></i> Source Code</a>
+        <a href="/lienhe.html"><i class="fa-solid fa-headset"></i> Liên hệ</a>
+    </div>
+
+  <div class="running-text-container">
+    <p class="running-text">
+      * 🛠️ Code Base Mới Nhất * Hỗ Trợ Multi-Server * Fix Bug Ổn Định * Setup Full Dịch Vụ * 🌟 
+      * 🛠️ Code Base Mới Nhất * Hỗ Trợ Multi-Server * Fix Bug Ổn Định * Setup Full Dịch Vụ * 🌟
+    </p>
+  </div>
+  <div class="container">
+
+    <div class="card">
+      <h2>💡 Giới thiệu Source Code NRO </h2>
+      <ul class="features-list">
+        <li>Cung cấp bộ **Source Code** đầy đủ (Server/Client) để tự mở máy chủ NRO riêng.</li>
+        <li>Base code được tối ưu, ít bug, **tốc độ xử lý nhanh** và chống DDOS cơ bản.</li>
+        <li>Bao gồm **tất cả Tool** cần thiết: Database, Server Manager, Panel Web.</li>
+        <li>Hỗ trợ tích hợp hệ thống nạp thẻ/Bank/Momo tự động.</li>
+        <li>Đảm bảo hỗ trợ cài đặt ban đầu (Deployment) và hướng dẫn vận hành cơ bản.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>💰 Bảng giá Source Code & Hỗ Trợ</h2>
+      <div id="pricing-container">
+
+        <a href="/qr.html" class="price-card-base" aria-label="Đăng ký gói Source Base">
+          <h3>Source Base</h3>
+          <p class="price">500.000 VNĐ</p>
+          <p class="monthly-rate">(Bản Đầy Đủ)</p>
+          <p class="hidden-discount">.</p>
+        </a>
+
+        <a href="/qr.html" class="price-card-base" aria-label="Đăng ký gói Full Script">
+          <h3>Full Script</h3>
+          <p class="price">3.000.000 VNĐ</p>
+          <p class="monthly-rate">(Bản Full Tính Năng)</p>
+          <p class="discount">Hỗ Trợ Setup</p>
+        </a>
+
+        <a href="/qr.html" class="price-card-base" aria-label="Đăng ký gói Premium Code">
+          <h3>Premium Code</h3>
+          <p class="price">5.000.000 VNĐ</p>
+          <p class="monthly-rate">(Bản Full Tính Năng)</p>
+          <p class="discount">Hỗ Trợ Setup</p>
+          <p class="discount">Tặng VPS 3 Tháng</p>
+        </a>
+
+        <a href="/qr.html" class="featured-card price-card-base" aria-label="Đăng ký gói Full Setup - Tốt nhất">
+          <div class="best-value-tag">GÓI VIP ĐỘC QUYỀN</div>
+          <h3>Full Setup</h3>
+          <p class="price">7.000.000 VNĐ</p>
+          <p class="monthly-rate">(Bản Full Tính Năng) (Dame Ảo)</p>
+          <p class="discount">Hỗ trợ 100%</p>
+          <p class="discount">Tặng VPS 3 Tháng</p>
+        </a>
+
+      </div>
+    </div>
+
+  </div>
+
+  <footer>© 2025 NRO Lậu Source | Designed by TheGhost</footer>
+
+</body>
+</html>

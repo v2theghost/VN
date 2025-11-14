@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trung tâm Hỗ trợ - TheGhost Store</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+:root {
+--primary: #00fff0; /* Cyan */
+--secondary: #ff00ff; /* Magenta */
+--bg-dark: #03030a;
+--text: #fff;
+}
+
+body {
+font-family: "Poppins", sans-serif; 
+background: var(--bg-dark);
+color: var(--text);
+margin: 0;
+padding: 20px;
+}
+
+/* --- Tiêu đề H1 (Gradient & Shine Effect) --- */
+h1 {
+text-align: center;
+margin-bottom: 40px;
+font-size: 2.5rem;
+background: linear-gradient(90deg,var(--primary),var(--secondary));
+-webkit-background-clip: text;
+-webkit-text-fill-color: transparent;
+position: relative;
+overflow: hidden;
+}
+
+h1::after {
+content:"";
+position:absolute;
+top:0; left:-100%;
+width:100%; height:100%;
+background: linear-gradient(120deg,transparent,rgba(255,255,255,0.4),transparent);
+animation:shine 3s linear infinite;
+}
+@keyframes shine {
+0% {left:-100%;}
+100% {left:100%;}
+}
+
+/* ------------------------------------------- */
+/* --- CSS CHO NAVIGATION BAR (MỚI) --- */
+/* ------------------------------------------- */
+.navbar {
+display: flex;
+justify-content: center;
+margin-bottom: 50px;
+/* Nền Navbar nhẹ nhàng hơn để không làm mất tập trung vào Contact Card */
+background: rgba(0, 0, 0, 0.4); 
+padding: 10px 0;
+border-radius: 10px;
+border: 1px solid rgba(0,255,255,0.1);
+max-width: 1200px;
+margin: 20px auto 50px auto;
+}
+
+.navbar a {
+color: var(--text);
+padding: 10px 20px;
+margin: 0 10px;
+font-weight: 600;
+transition: all 0.3s ease;
+position: relative;
+overflow: hidden;
+border-radius: 5px;
+text-decoration: none;
+display: flex;
+align-items: center;
+}
+
+.navbar a i {
+margin-right: 8px;
+}
+
+/* Hiệu ứng HOVER Background (Gradient & Box Shadow) */
+.navbar a:hover {
+color: #000;
+background: linear-gradient(90deg, var(--primary), var(--secondary));
+box-shadow: 0 0 15px rgba(0, 255, 255, 0.5);
+}
+
+/* HIỆU ỨNG GẠCH DƯỚI TRƯỢT */
+.navbar a::after {
+content: '';
+position: absolute;
+bottom: 0;
+left: 50%; /* Bắt đầu từ giữa */
+width: 0;
+height: 3px;
+background: var(--primary); /* Màu Cyan */
+transition: width 0.3s ease-out, left 0.3s ease-out;
+}
+
+/* Khi hover: gạch dưới trượt ra (bị ẩn bởi background gradient) */
+.navbar a:hover::after {
+width: 100%;
+left: 0;
+background: transparent;
+}
+
+/* CLASS ACTIVE (Dùng để đánh dấu trang hiện tại, ví dụ: Liên hệ) */
+.navbar a.active {
+color: #000;
+background: linear-gradient(90deg, var(--primary), var(--secondary));
+box-shadow: 0 0 15px rgba(0, 255, 255, 0.5);
+transform: translateY(-2px); /* Hiệu ứng nhấc nhẹ */
+}
+.navbar a.active::after {
+background: transparent;
+}
+
+
+/* ------------------------------------------- */
+/* --- CSS GỐC CHO CONTACT CARD --- */
+/* ------------------------------------------- */
+
+/* GRID LIÊN HỆ */
+.contact-grid {
+display: grid;
+/* Đảm bảo các thẻ có chiều rộng tối thiểu, tự động điều chỉnh */
+grid-template-columns: repeat(auto-fit,minmax(280px,1fr));
+gap: 25px;
+max-width: 1200px;
+margin: auto;
+}
+
+.contact-card {
+background: rgba(0,0,0,0.5);
+border: 1px solid rgba(0,255,255,0.2);
+border-radius: 15px;
+overflow: hidden;
+text-align: center;
+padding: 30px 20px; /* Tăng padding */
+box-shadow: 0 0 10px rgba(0,255,255,0.2);
+transition: transform .4s, box-shadow .4s;
+position: relative;
+animation:fadeIn 1s ease forwards;
+opacity:0;
+}
+
+/* Thêm hiệu ứng delay cho các thẻ để xuất hiện lần lượt */
+.contact-card:nth-child(1) { animation-delay: 0s; }
+.contact-card:nth-child(2) { animation-delay: 0.2s; }
+.contact-card:nth-child(3) { animation-delay: 0.4s; }
+
+
+@keyframes fadeIn {
+0% {opacity:0; transform: translateY(20px);}
+100% {opacity:1; transform: translateY(0);}
+}
+
+.contact-card:hover {
+transform: translateY(-8px);
+box-shadow: 0 0 30px rgba(0,255,255,0.6);
+}
+
+/* Hiệu ứng "scan" (giữ nguyên) */
+.contact-card::after {
+content:"";
+position:absolute;
+top:0; left:-150%;
+width:150%; height:100%;
+background: linear-gradient(120deg,transparent,rgba(255,255,255,0.2),transparent);
+animation:scan 6s linear infinite;
+pointer-events:none;
+}
+@keyframes scan {
+0% {left:-150%;}
+100% {left:150%;}
+}
+
+/* CSS CHO ICON LỚN TRONG THẺ */
+.contact-card .icon {
+font-size: 3.5rem; /* Kích thước icon */
+margin-bottom: 20px;
+/* Áp dụng gradient cho icon */
+background: linear-gradient(90deg, var(--primary), var(--secondary));
+-webkit-background-clip: text;
+-webkit-text-fill-color: transparent;
+transition: transform 0.4s ease;
+}
+
+.contact-card:hover .icon {
+transform: scale(1.1) rotate(-5deg); /* Thêm hiệu ứng cho icon khi hover */
+}
+
+.contact-card h3 {
+margin: 10px 0 5px;
+font-size: 1.4rem; /* Tăng kích thước tiêu đề thẻ */
+color: var(--text);
+}
+
+.contact-card p {
+margin: 5px 0 15px; /* Tăng khoảng cách dưới cho p */
+font-size: 0.95rem;
+color: #ccc;
+min-height: 40px; /* Giúp các thẻ đều nhau nếu mô tả dài ngắn khác nhau */
+}
+
+/* Nút liên hệ (giữ nguyên style, chỉ thay đổi nội dung) */
+.contact-btn {
+position: relative;
+display: inline-flex;
+align-items: center;
+justify-content: center;
+margin-top: 15px;
+padding: 10px 20px;
+font-size: 0.95rem;
+font-weight: 600;
+color: #000;
+background: linear-gradient(90deg, var(--primary), var(--secondary));
+border: none;
+border-radius: 50px;
+cursor: pointer;
+overflow: hidden;
+transition: all 0.4s ease;
+box-shadow: 0 0 8px rgba(0, 255, 255, 0.3);
+text-decoration: none; /* Thêm để loại bỏ gạch chân nếu dùng thẻ <a> */
+}
+
+.contact-btn::before {
+content: '';
+position: absolute;
+top: -50%;
+left: -50%;
+width: 200%;
+height: 200%;
+background: rgba(255,255,255,0.2);
+transform: rotate(45deg);
+transition: all 0.5s ease;
+}
+
+.contact-btn:hover::before {
+top: -30%;
+left: -30%;
+width: 260%;
+height: 260%;
+}
+
+.contact-btn:hover {
+transform: scale(1.05);
+box-shadow: 0 0 20px rgba(0,255,255,0.8);
+filter: brightness(1.2);
+}
+
+.contact-btn i {
+margin-left: 8px;
+transition: transform 0.3s ease;
+}
+
+.contact-btn:hover i {
+transform: translateX(5px);
+}
+
+@media(max-width:768px){
+.contact-grid {
+ grid-template-columns: 1fr; /* 1 cột trên di động */
+ gap:15px;
+}
+h1 { font-size: 2rem; }
+    /* Responsive cho Navbar */
+    .navbar {
+        flex-direction: column;
+    }
+    .navbar a {
+        margin: 5px 0;
+        text-align: center;
+    }
+}
+</style>
+</head>
+<body>
+
+<h1>Trung tâm Hỗ trợ</h1>
+
+<div class="navbar">
+    <a href="/index.html"><i class="fa-solid fa-house"></i> Trang chủ</a>
+    <a href="/sanpham.html"><i class="fa-solid fa-store"></i> Sản phẩm</a>
+    <a href="#contact" class="active"><i class="fa-solid fa-headset"></i> Liên hệ</a>
+</div>
+
+<div class="contact-grid">
+
+<div class="contact-card">
+ <i class="fa-solid fa-envelope-open-text icon"></i>
+<h3>Hỗ trợ qua Email</h3>
+<p>Gửi yêu cầu, thắc mắc hoặc góp ý chi tiết của bạn. Chúng tôi sẽ phản hồi trong vòng 24 giờ.</p>
+ <a href="mailto:duynguyenkem20400@gmail.com" class="contact-btn">
+ Gửi Email <i class="fa-solid fa-paper-plane"></i>
+ </a>
+</div>
+
+<div class="contact-card">
+ <i class="fa-solid fa-phone-volume icon"></i>
+<h3>Hotline 24/7</h3>
+<p>Dành cho các vấn đề khẩn cấp hoặc cần tư vấn trực tiếp. Luôn sẵn sàng phục vụ bạn.</p>
+ <a href="tel:0325238490" class="contact-btn">
+ Gọi Ngay <i class="fa-solid fa-phone"></i>
+ </a>
+</div>
+
+<div class="contact-card">
+ <i class="fa-solid fa-comments icon"></i>
+<h3>Chat Trực Tuyến</h3>
+<p>Nhận câu trả lời nhanh chóng cho các câu hỏi đơn giản (Hoạt động từ 8:00 - 22:00 hàng ngày).</p>
+ <a href="https://www.facebook.com/nguyen.quoc.duy.515067/" class="contact-btn">
+ Bắt đầu Chat <i class="fa-solid fa-arrow-right"></i>
+ </a>
+</div>
+
+</div>
+
+</body>
+</html>

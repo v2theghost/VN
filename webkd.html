@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gallery Liên kết - TheGhost Style</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+:root {
+--primary: #00fff0; /* Cyan */
+--secondary: #ff00ff; /* Magenta */
+--bg-dark: #03030a;
+--text: #fff;
+}
+
+body {
+font-family: "Poppins", sans-serif; 
+background: var(--bg-dark);
+color: var(--text);
+margin: 0;
+padding: 20px;
+}
+
+h1 {
+text-align: center;
+margin-bottom: 20px; /* Giảm margin dưới để chừa chỗ cho Navbar */
+font-size: 2.5rem;
+background: linear-gradient(90deg,var(--primary),var(--secondary));
+-webkit-background-clip: text;
+-webkit-text-fill-color: transparent;
+position: relative;
+overflow: hidden;
+}
+
+h1::after {
+content:"";
+position:absolute;
+top:0; left:-100%;
+width:100%; height:100%;
+background: linear-gradient(120deg,transparent,rgba(255,255,255,0.4),transparent);
+animation:shine 3s linear infinite;
+}
+@keyframes shine {
+0% {left:-100%;}
+100% {left:100%;}
+}
+
+a {
+text-decoration: none;
+}
+
+/* ------------------------------------------- */
+/* --- CSS CHO NAVIGATION BAR (MỚI) --- */
+/* ------------------------------------------- */
+.navbar {
+display: flex;
+justify-content: center;
+margin-bottom: 50px;
+background: rgba(0, 0, 0, 0.4); 
+padding: 10px 0;
+border-radius: 10px;
+border: 1px solid rgba(0,255,255,0.1);
+max-width: 1200px;
+margin: 20px auto 50px auto;
+}
+
+.navbar a {
+color: var(--text);
+padding: 10px 20px;
+margin: 0 10px;
+font-weight: 600;
+transition: all 0.3s ease;
+position: relative;
+overflow: hidden;
+border-radius: 5px;
+text-decoration: none;
+display: flex;
+align-items: center;
+}
+
+.navbar a i {
+margin-right: 8px;
+}
+
+/* Hiệu ứng HOVER Background (Gradient & Box Shadow) */
+.navbar a:hover {
+color: #000;
+background: linear-gradient(90deg, var(--primary), var(--secondary));
+box-shadow: 0 0 15px rgba(0, 255, 255, 0.5);
+}
+
+/* HIỆU ỨNG GẠCH DƯỚI TRƯỢT */
+.navbar a::after {
+content: '';
+position: absolute;
+bottom: 0;
+left: 50%;
+width: 0;
+height: 3px;
+background: var(--primary);
+transition: width 0.3s ease-out, left 0.3s ease-out;
+}
+
+/* Khi hover: gạch dưới trượt ra (bị ẩn bởi background gradient) */
+.navbar a:hover::after {
+width: 100%;
+left: 0;
+background: transparent;
+}
+
+/* CLASS ACTIVE */
+.navbar a.active {
+color: #000;
+background: linear-gradient(90deg, var(--primary), var(--secondary));
+box-shadow: 0 0 15px rgba(0, 255, 255, 0.5);
+transform: translateY(-2px);
+}
+.navbar a.active::after {
+background: transparent;
+}
+
+
+/* --- GALLERY GRID (Giữ nguyên) --- */
+.contact-grid {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); 
+gap: 25px;
+max-width: 1200px;
+margin: auto;
+}
+
+/* THẺ CARD (Giữ nguyên) */
+.contact-card {
+background: rgba(0,0,0,0.5);
+border: 1px solid rgba(0,255,255,0.2);
+border-radius: 15px;
+overflow: hidden; 
+padding: 0; 
+box-shadow: 0 0 10px rgba(0,255,255,0.2);
+transition: transform .4s, box-shadow .4s;
+position: relative;
+animation:fadeIn 1s ease forwards;
+opacity:0;
+}
+
+/* Style cho ảnh bên trong thẻ (Giữ nguyên) */
+.contact-card img {
+display: block; 
+width: 100%; 
+height: auto; 
+border-radius: 15px; 
+transition: transform 0.4s ease; 
+}
+
+
+/* Hiệu ứng delay (Giữ nguyên) */
+.contact-card:nth-child(1) { animation-delay: 0s; }
+.contact-card:nth-child(2) { animation-delay: 0.2s; }
+.contact-card:nth-child(3) { animation-delay: 0.4s; }
+.contact-card:nth-child(4) { animation-delay: 0.6s; }
+
+
+@keyframes fadeIn {
+0% {opacity:0; transform: translateY(20px);}
+100% {opacity:1; transform: translateY(0);}
+}
+
+/* Hiệu ứng HOVER (Giữ nguyên) */
+.contact-card:hover {
+transform: translateY(-8px);
+box-shadow: 0 0 30px rgba(0,255,255,0.6);
+}
+
+/* Hiệu ứng zoom ảnh khi hover thẻ (Giữ nguyên) */
+.contact-card:hover img {
+transform: scale(1.05);
+}
+
+
+/* Hiệu ứng "scan" (Giữ nguyên) */
+.contact-card::after {
+content:"";
+position:absolute;
+top:0; left:-150%;
+width:150%; height:100%;
+background: linear-gradient(120deg,transparent,rgba(255,255,255,0.2),transparent);
+animation:scan 6s linear infinite;
+pointer-events:none;
+}
+@keyframes scan {
+0% {left:-150%;}
+100% {left:150%;}
+}
+
+/* Responsive: Giảm kích thước minmax trên di động (Giữ nguyên) */
+@media(max-width:768px){
+.contact-grid {
+grid-template-columns: 1fr; /* 1 cột trên di động */
+gap:15px;
+}
+h1 { font-size: 2rem; }
+
+/* Responsive cho Navbar */
+.navbar {
+flex-direction: column;
+}
+.navbar a {
+margin: 5px 0;
+text-align: center;
+}
+}
+</style>
+</head>
+<body>
+
+<h1>Mẫu Web</h1>
+<h1>Designed by Nguyễn Quốc Duy</h1>
+
+<div class="navbar">
+    <a href="/index.html" class="active"><i class="fa-solid fa-house"></i> Trang chủ</a>
+    <a href="/sanpham.html"><i class="fa-solid fa-store"></i> Sản phẩm</a>
+    <a href="/lienhe.html"><i class="fa-solid fa-headset"></i> Liên hệ</a>
+</div>
+
+
+<div class="contact-grid">
+ <div class="contact-card">
+  <img src="/webkd.jpg" alt="Mô tả cho Ảnh 1">
+ </div>
+ 
+ <div class="contact-card">
+  <img src="/webkd1.jpg" alt="Mô tả cho Ảnh 2">
+ </div>
+ 
+ <div class="contact-card">
+  <img src="/webkd2.jpg" alt="Mô tả cho Ảnh 2">
+ </div>
+ 
+ <div class="contact-card">
+  <img src="/webkd3.jpg" alt="Mô tả cho Ảnh 2">
+ </div>
+</div>
+
+</body>
+</html>
